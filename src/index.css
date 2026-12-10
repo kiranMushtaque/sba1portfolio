@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root,
+[data-theme="obsidian"] {
+  --bg-primary: #0b0a09;
+  --bg-secondary: #12100e;
+  --bg-elevated: #191614;
+  --bg-card: rgba(26, 23, 20, 0.78);
+  --bg-card-solid: #181512;
+  --bg-pill: rgba(212, 175, 122, 0.1);
+  --bg-nav: rgba(11, 10, 9, 0.78);
+  --text-primary: #faf6f0;
+  --text-secondary: #c9c0b4;
+  --text-muted: #8d8377;
+  --border-subtle: rgba(235, 220, 200, 0.1);
+  --border-strong: rgba(212, 175, 122, 0.34);
+  --accent-gold: #d4a977;
+  --accent-gold-bright: #ecd0ab;
+  --accent-bronze: #b38256;
+  --shadow-luxe: 0 28px 80px -16px rgba(0, 0, 0, 0.72);
+  --grain-dot: rgba(212, 169, 119, 0.055);
+}
+
+[data-theme="ivory"] {
+  --bg-primary: #faf8f5;
+  --bg-secondary: #f2ede4;
+  --bg-elevated: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.88);
+  --bg-card-solid: #ffffff;
+  --bg-pill: rgba(154, 107, 76, 0.1);
+  --bg-nav: rgba(250, 248, 245, 0.84);
+  --text-primary: #151311;
+  --text-secondary: #524c45;
+  --text-muted: #857c72;
+  --border-subtle: rgba(22, 19, 17, 0.09);
+  --border-strong: rgba(154, 107, 76, 0.38);
+  --accent-gold: #9a6b4c;
+  --accent-gold-bright: #7a4f34;
+  --accent-bronze: #b38256;
+  --shadow-luxe: 0 28px 70px -18px rgba(22, 19, 17, 0.11);
+  --grain-dot: rgba(154, 107, 76, 0.065);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+    transition: background-color 400ms ease, color 400ms ease;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .editorial-serif {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Custom Luxe Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent-bronze);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-gold);
+}
+
+/* 3D Spatial Depth Utilities */
+.perspective-stage {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.translate-z-12 {
+  transform: translateZ(18px);
+}
+
+.translate-z-24 {
+  transform: translateZ(32px);
+}
+
+.translate-z-40 {
+  transform: translateZ(48px);
+}
+
+/* Luxury Metallic Champagne Gradient Text */
+.text-gold-gradient {
+  background: linear-gradient(
+    125deg,
+    var(--accent-gold-bright) 0%,
+    var(--accent-gold) 45%,
+    var(--accent-bronze) 85%,
+    var(--accent-gold-bright) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle Architectural Grid & Grain */
+.editorial-grain {
+  background-image: radial-gradient(var(--grain-dot) 1px, transparent 0);
+  background-size: 26px 26px;
+}
+
+.architectural-grid {
+  background-size: 64px 64px;
+  background-image: linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+}
+
+/* Infinite Marquee */
+@keyframes marqueeSlow {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marqueeSlow 38s linear infinite;
+}
+
+.animate-marquee-slow:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle floating bob animation for 3D badges */
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateZ(44px) translateY(0px);
+  }
+  50% {
+    transform: translateZ(44px) translateY(-7px);
+  }
+}
+
+.animate-float-3d {
+  animation: floatSlow 5.2s ease-in-out infinite;
+}
+
+.animate-float-3d-delayed {
+  animation: floatSlow 6s ease-in-out 1.4s infinite;
+}
+
+/* Slow orbital spin for decorative rings */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-slow,
+  .animate-float-3d,
+  .animate-float-3d-delayed,
+  .animate-spin-slow {
+    animation: none;
+  }
+}
